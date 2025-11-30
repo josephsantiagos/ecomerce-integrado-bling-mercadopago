@@ -4,6 +4,7 @@
 /node_modules
 /.pnp
 .pnp.js
+server/node_modules
 
 # testing
 /coverage
@@ -13,11 +14,37 @@
 
 # misc
 .DS_Store
+.env
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
+.env.server
+server/.env.server
 
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+# Arquivos sensíveis
+*.log
+*.key
+*.pem
+
+# Arquivos temporários
+*.tmp
+*.temp
+.cache
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Sistema operacional
+Thumbs.db
+.DS_Store
+
+# Arquivos de documentação temporários (manter apenas README.md principal)
+# BLING_INTEGRATION.md
+# CHECKOUT_PRO_CONFIGURADO.md
+# CORRECAO_FINAL.md
+# etc - podem ser removidos se quiser manter apenas README.md

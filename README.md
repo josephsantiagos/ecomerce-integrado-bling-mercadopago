@@ -1,70 +1,238 @@
-# Getting Started with Create React App
+# 🛒 E-commerce Integrado com Bling e Checkout do Mercado Pago
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Sistema completo de e-commerce desenvolvido em React com integração ao Bling ERP e processamento de pagamentos via Mercado Pago Checkout Pro.
 
-## Available Scripts
+## 🚀 Funcionalidades
 
-In the project directory, you can run:
+### Frontend (React)
+- ✅ Catálogo de produtos integrado com Bling ERP
+- ✅ Carrinho de compras com persistência local
+- ✅ Sistema de autenticação e registro de usuários
+- ✅ Páginas de checkout completas
+- ✅ Design responsivo com Tailwind CSS
+- ✅ Gerenciamento de banners promocionais
+- ✅ Páginas institucionais (Política de Privacidade, Termos de Uso, etc.)
 
-### `npm start`
+### Backend (Node.js/Express)
+- ✅ Integração completa com API do Bling ERP
+- ✅ Processamento de pagamentos via Mercado Pago Checkout Pro
+- ✅ Webhook para notificações de pagamento
+- ✅ Envio de emails de confirmação (vendedor e cliente)
+- ✅ Notificações via WhatsApp (opcional via Twilio)
+- ✅ Gerenciamento de pedidos e banners
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Integrações
+- 🔗 **Bling ERP**: Sincronização de produtos, categorias e estoque
+- 💳 **Mercado Pago**: Checkout Pro com suporte a PIX, Boleto e Cartão
+- 📧 **Email**: Notificações automáticas via Nodemailer
+- 📱 **WhatsApp**: Notificações via Twilio (opcional)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 📋 Pré-requisitos
 
-### `npm test`
+- Node.js 16+ e npm
+- Conta no Bling ERP
+- Conta no Mercado Pago (credenciais de teste ou produção)
+- Servidor SMTP para envio de emails (Gmail, SendGrid, etc.)
+- Conta Twilio (opcional, para WhatsApp)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 🛠️ Instalação
 
-### `npm run build`
+### 1. Clone o repositório
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+git clone https://github.com/seu-usuario/ecomerce-integrado-bling-mercadopago.git
+cd ecomerce-integrado-bling-mercadopago
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 2. Instale as dependências do frontend
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm install
+```
 
-### `npm run eject`
+### 3. Instale as dependências do backend
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+cd server
+npm install
+cd ..
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 4. Configure as variáveis de ambiente
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+#### Frontend (.env na raiz do projeto)
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```env
+REACT_APP_API_URL=http://localhost:4000
+```
 
-## Learn More
+#### Backend (server/.env.server)
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```env
+# Mercado Pago
+MERCADOPAGO_ACCESS_TOKEN=seu_access_token_aqui
+MERCADOPAGO_PUBLIC_KEY=sua_public_key_aqui
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+# URLs
+FRONTEND_URL=http://localhost:3000
+BACKEND_URL=http://localhost:4000
+PORT=4000
 
-### Code Splitting
+# Email (Nodemailer)
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=seu_email@gmail.com
+SMTP_PASS=sua_senha_de_app
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+# Vendedor
+SELLER_EMAIL=vendedor@exemplo.com
+SELLER_PHONE=+5511999999999
 
-### Analyzing the Bundle Size
+# Twilio (opcional - para WhatsApp)
+TWILIO_ACCOUNT_SID=
+TWILIO_AUTH_TOKEN=
+TWILIO_WHATSAPP_NUMBER=
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### 5. Configure o Bling ERP
 
-### Making a Progressive Web App
+1. Acesse `http://localhost:4000/auth/bling/login` no navegador
+2. Autorize o aplicativo
+3. O token será salvo automaticamente
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 🚀 Executando o Projeto
 
-### Advanced Configuration
+### Desenvolvimento
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+#### Terminal 1 - Backend
+```bash
+cd server
+npm start
+```
 
-### Deployment
+#### Terminal 2 - Frontend
+```bash
+npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+O frontend estará disponível em `http://localhost:3000` e o backend em `http://localhost:4000`.
 
-### `npm run build` fails to minify
+## 📁 Estrutura do Projeto
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```
+├── public/                 # Arquivos estáticos
+├── src/                    # Código fonte do frontend
+│   ├── components/        # Componentes React
+│   ├── context/           # Context API (Auth, Cart)
+│   ├── pages/             # Páginas da aplicação
+│   ├── services/          # Serviços de API
+│   └── utils/             # Utilitários
+├── server/                # Backend Node.js
+│   ├── src/
+│   │   ├── routes/        # Rotas da API
+│   │   └── templates/     # Templates de email
+│   └── data/              # Dados persistidos (JSON)
+└── README.md
+```
+
+## 🔧 Configuração Detalhada
+
+### Mercado Pago
+
+1. Acesse [Mercado Pago Developers](https://www.mercadopago.com.br/developers)
+2. Crie uma aplicação
+3. Obtenha suas credenciais (Access Token e Public Key)
+4. Configure as URLs de retorno no painel do Mercado Pago:
+   - Success: `http://seu-dominio.com/#/checkout/success`
+   - Failure: `http://seu-dominio.com/#/checkout/failure`
+   - Pending: `http://seu-dominio.com/#/checkout/pending`
+5. Configure a URL do webhook: `http://seu-dominio.com/api/payments/webhook`
+
+### Bling ERP
+
+1. Acesse o painel do Bling
+2. Vá em Configurações > API
+3. Crie uma aplicação
+4. Configure a URL de redirecionamento: `http://localhost:4000/auth/bling/callback`
+5. Autorize o aplicativo acessando `/auth/bling/login`
+
+### Email (Gmail)
+
+1. Ative a verificação em duas etapas na sua conta Google
+2. Gere uma senha de aplicativo
+3. Use essa senha no campo `SMTP_PASS`
+
+## 🧪 Testando Pagamentos
+
+### Ambiente de Teste (Sandbox)
+
+O Mercado Pago fornece cartões de teste:
+
+- **Aprovado**: `5031 4332 1540 6351` (CVV: 123)
+- **Recusado**: `5031 4332 1540 6351` (CVV: 123)
+- **Pendente**: Use PIX ou Boleto
+
+### Testando o Fluxo Completo
+
+1. Adicione produtos ao carrinho
+2. Vá para o checkout
+3. Preencha os dados de entrega
+4. Será redirecionado para o Mercado Pago
+5. Complete o pagamento
+6. Você receberá um email de confirmação
+7. O vendedor receberá notificações por email e WhatsApp
+
+## 📝 Scripts Disponíveis
+
+### Frontend
+- `npm start` - Inicia o servidor de desenvolvimento
+- `npm build` - Cria build de produção
+- `npm test` - Executa testes
+
+### Backend
+- `npm start` - Inicia o servidor
+- `npm run dev` - Inicia com nodemon (hot reload)
+
+## 🔒 Segurança
+
+- ⚠️ **NUNCA** commite arquivos `.env` ou `.env.server`
+- Use variáveis de ambiente em produção
+- Configure HTTPS em produção
+- Valide todos os dados de entrada
+- Use tokens seguros para autenticação
+
+## 📚 Documentação Adicional
+
+- [Documentação do Mercado Pago](https://www.mercadopago.com.br/developers/pt/docs)
+- [Documentação do Bling API](https://developers.bling.com.br/)
+- [Documentação do React](https://reactjs.org/docs)
+- [Documentação do Express](https://expressjs.com/)
+
+## 🤝 Contribuindo
+
+1. Faça um fork do projeto
+2. Crie uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
+3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
+4. Push para a branch (`git push origin feature/AmazingFeature`)
+5. Abra um Pull Request
+
+## 📄 Licença
+
+Este projeto está sob a licença MIT. Veja o arquivo `LICENSE` para mais detalhes.
+
+## 👨‍💻 Autor
+
+Desenvolvido com ❤️ para integração completa de e-commerce.
+
+## 🐛 Problemas Conhecidos
+
+- Os erros 401 do Bling são resolvidos reautorizando em `/auth/bling/login`
+- O `auto_return` do Mercado Pago foi removido temporariamente para evitar erros
+
+## 📞 Suporte
+
+Para problemas ou dúvidas, abra uma issue no GitHub.
+
+---
+
+⭐ Se este projeto foi útil, considere dar uma estrela!
